@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using StupidTemplate.Classes;
 using UnityEngine;
@@ -12,11 +13,14 @@ namespace StupidTemplate.Menu
     {
         private static int themeIndex;
         private static int languageIndex;
+        private static int animationIndex;
         private static int fontIndex;
         private static Font[] availableFonts;
 
         public static string ThemeName => new[] { "Eclipse Purple", "Midnight Blue", "Crimson Night" }[themeIndex];
         public static string LanguageName => languageIndex == 0 ? "English" : "Español";
+        public static string AnimationName => new[] { "Soft Pop", "Quick Pop", "Off" }[animationIndex];
+        public static float AnimationDuration => new[] { 0.22f, 0.12f, 0f }[animationIndex];
         public static string FontName => GetFonts().Length == 0 ? "Default" : GetFonts()[fontIndex % GetFonts().Length].name;
 
         public static void CycleTheme()
@@ -67,39 +71,15 @@ namespace StupidTemplate.Menu
         public static void CycleLanguage()
         {
             languageIndex = (languageIndex + 1) % 2;
-            ApplyLanguage();
             RefreshAppearanceButtons();
             Main.RecreateMenu();
         }
 
-        private static void ApplyLanguage()
+        public static void CycleAnimation()
         {
-            foreach (ButtonInfo[] category in Buttons.buttons)
-            {
-                foreach (ButtonInfo button in category)
-                    button.overlapText = Translate(button.buttonText);
-            }
-        }
-
-        private static string Translate(string key)
-        {
-            if (languageIndex == 0)
-                return key;
-
-            switch (key)
-            {
-                case "Settings": return "Ajustes";
-                case "Appearance": return "Apariencia";
-                case "About": return "Acerca de";
-                case "Return to Home": return "Volver al inicio";
-                case "Right Hand": return "Mano derecha";
-                case "Notifications": return "Notificaciones";
-                case "FPS Counter": return "Contador de FPS";
-                case "Disconnect Button": return "Botón desconectar";
-                case "Eclipse Hyperion": return "Eclipse Hyperion";
-                case "Version 1.0.0": return "Versión 1.0.0";
-                default: return key;
-            }
+            animationIndex = (animationIndex + 1) % 3;
+            RefreshAppearanceButtons();
+            Main.RecreateMenu();
         }
 
         public static void CycleFont()
@@ -128,7 +108,7 @@ namespace StupidTemplate.Menu
                 if (availableFonts.Length > 0)
                 {
                     Font current = Settings.currentFont;
-                    int currentIndex = System.Array.FindIndex(availableFonts, font => font == current);
+                    int currentIndex = Array.FindIndex(availableFonts, font => font == current);
                     fontIndex = currentIndex >= 0 ? currentIndex : 0;
                 }
             }
@@ -141,8 +121,40 @@ namespace StupidTemplate.Menu
             ButtonInfo[] appearance = Buttons.buttons[3];
             appearance[1].buttonText = "Color Theme: " + ThemeName;
             appearance[2].buttonText = "Font: " + FontName;
-            appearance[3].buttonText = "Language: " + LanguageName;
-            ApplyLanguage();
+            appearance[3].buttonText = "Animation: " + AnimationName;
+            appearance[4].buttonText = "Language: " + LanguageName;
+
+            foreach (ButtonInfo[] category in Buttons.buttons)
+            {
+                foreach (ButtonInfo button in category)
+                    button.overlapText = Translate(button.buttonText);
+            }
+        }
+
+        private static string Translate(string key)
+        {
+            if (languageIndex == 0)
+                return key;
+
+            if (key.StartsWith("Color Theme: ")) return "Tema de color: " + ThemeName;
+            if (key.StartsWith("Font: ")) return "Fuente: " + FontName;
+            if (key.StartsWith("Animation: ")) return "Animación: " + AnimationName;
+            if (key.StartsWith("Language: ")) return "Idioma: " + LanguageName;
+
+            switch (key)
+            {
+                case "Settings": return "Ajustes";
+                case "Appearance": return "Apariencia";
+                case "About": return "Acerca de";
+                case "Return to Home": return "Volver al inicio";
+                case "Right Hand": return "Mano derecha";
+                case "Notifications": return "Notificaciones";
+                case "FPS Counter": return "Contador de FPS";
+                case "Disconnect Button": return "Botón desconectar";
+                case "Eclipse Hyperion": return "Eclipse Hyperion";
+                case "Version 1.0.0": return "Versión 1.0.0";
+                default: return key;
+            }
         }
     }
 }
