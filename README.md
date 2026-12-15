@@ -35,3 +35,9 @@ Open `StupidTemplate.sln` in Visual Studio with the required .NET SDK and game/B
 ## Development branch
 
 Active work is on `eclipse-hyperion`. The original `master` branch is left unchanged.
+
+## Download
+
+[**Download the Eclipse Hyperion source ZIP**](https://github.com/gtag26694-cmd/Better.Stupid.Template-gtag26694-edition-/archive/refs/heads/eclipse-hyperion.zip)
+
+This downloads a ZIP snapshot of the `eclipse-hyperion` branch. It contains the project source files, not a compiled or ready-to-run plugin.
