@@ -5,12 +5,16 @@
 ## Current implementation
 
 - Eclipse Hyperion plugin name, identifier, description, and version.
-- Deep black/purple menu background with violet button accents.
-- Floating view-relative panel with an Eclipse-ring title treatment.
-- Home and About pages.
+- Floating view-relative menu with an Eclipse-ring title treatment.
+- Hold **Q** on desktop to show the menu; release to hide it.
+- Existing controller input for the VR menu.
+- Home, Settings, Appearance, and About pages.
+- Appearance options for Eclipse Purple, Midnight Blue, and Crimson Night themes.
+- Menu opening animation choices: Soft Pop, Quick Pop, and Off.
+- Font selection from fonts currently loaded by the game.
+- English and Spanish (Español) menu button labels.
 - Local settings for menu hand, notifications, FPS display, and the standard disconnect button.
-- Q keyboard shortcut and the template's controller menu input.
-- The plugin loads only the menu update patch; unrelated template Harmony patches are not activated.
+- Only the menu and appearance patches are activated; unrelated template patches are not enabled.
 
 ## Scope and safety
 
