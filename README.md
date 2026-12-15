@@ -1,22 +1,32 @@
-# ii's Stupid Template
-ii's Stupid Template is a mod menu template for Gorilla Tag with custom categories and the maximum amount of customization possible. This template is meant for more advanced users, so if you're a new menu creator, this could be difficult for you.
+# Eclipse Hyperion
 
-I have modified this template to be more user-friendly and easier to understand, but it still requires some knowledge of C# and Unity(recomended). If you're new to modding or programming, It can be difficult to understand
+**Eclipse Hyperion** is a purple-and-black Gorilla Tag menu project based on the Better Stupid Template.
 
-## Do I need permission to use this?
-No, this template is free and public for anyone to use. You are welcome to utilize it for your projects, modify it to suit your needs, and share it with others. We believe in a collaborative and open community where resources are accessible to all.
+## Current implementation
 
----
+- Eclipse Hyperion plugin name, identifier, description, and version.
+- Deep black/purple menu background with violet button accents.
+- Home and About pages.
+- Local settings for menu hand, notifications, FPS display, and the standard disconnect button.
+- Q keyboard shortcut and the template's controller menu input.
+- The plugin loads only the menu update patch; unrelated template Harmony patches are not activated.
 
-# Installation
+## Scope and safety
 
-- Download the source code from [here](https://github.com/Pugsluv3r/Better.Stupid.Template/releases/latest)
-- Change your `<GamePath>` (Gorilla Tag directory) in `Directory.Build.props` if required
-- Change the menu name in `PluginInfo.cs`
-- Edit the menu visuals in `Menu/Settings.cs`
-- Add buttons in `Menu/Buttons.cs`
-- Build with `Ctrl` + `Shift` + `B`, it will get put in your plugins folder automatically
+This branch is focused on menu presentation and local quality-of-life controls. It intentionally does not expose movement advantages, player targeting, report evasion, anti-cheat bypasses, or network manipulation. The original template source files may still exist in the repository, but they are not listed as active menu options.
 
+Use mods only where permitted by the game and community rules.
 
+## Build notes
 
-# happy modding!
+The project targets the game and BepInEx assemblies installed on the build computer. `Directory.Build.props` currently points to:
+
+```
+C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag
+```
+
+Open `StupidTemplate.sln` in Visual Studio with the required .NET SDK and game/BepInEx dependencies available, then build the project. The resulting DLL has **not yet been compiled or tested in-game**. A successful source update is not proof that the plugin builds or runs.
+
+## Development branch
+
+Active work is on `eclipse-hyperion`. The original `master` branch is left unchanged.
