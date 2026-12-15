@@ -18,11 +18,12 @@ namespace StupidTemplate
 
         public void OnPlayerSpawned()
         {
-            // Patch only the menu update class. Do not activate unrelated template patches.
+            // Patch only the menu and its appearance animation. Do not activate unrelated template patches.
             if (menuHarmony == null)
             {
                 menuHarmony = new Harmony(PluginInfo.GUID);
                 menuHarmony.CreateClassProcessor(typeof(Main)).Patch();
+                menuHarmony.CreateClassProcessor(typeof(AppearancePatches)).Patch();
             }
         }
 
