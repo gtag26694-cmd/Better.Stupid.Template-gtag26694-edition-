@@ -1,0 +1,56 @@
+name: Build Eclipse Hyperion
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Run on the Windows PC that has Gorilla Tag and BepInEx installed.
+    # Game DLLs are intentionally not copied into the repository.
+    runs-on: [self-hosted, Windows, X64]
+    env:
+      CI: 'TRUE'
+
+    steps:
+      - name: Check out Eclipse Hyperion
+        uses: actions/checkout@v7
+
+      - name: Set up .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Verify local game dependencies
+        shell: pwsh
+        run: |
+          $game = 'C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag'
+          $managed = Join-Path $game 'Gorilla Tag_Data\Managed'
+          $bepInEx = Join-Path $game 'BepInEx\core'
+          $required = @(
+            (Join-Path $managed 'Assembly-CSharp.dll'),
+            (Join-Path $managed 'UnityEngine.CoreModule.dll'),
+            (Join-Path $bepInEx 'BepInEx.dll'),
+            (Join-Path $bepInEx '0Harmony.dll')
+          )
+          $missing = $required | Where-Object { -not (Test-Path $_) }
+          if ($missing) {
+            Write-Error ('Missing required game dependencies: ' + ($missing -join '; '))
+            exit 1
+          }
+
+      - name: Restore packages
+        run: dotnet restore StupidTemplate.sln
+
+      - name: Build Release
+        run: dotnet build StupidTemplate.sln --configuration Release --no-restore
+
+      - name: Upload plugin DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: Eclipse-Hyperion
+          path: bin/Release/netstandard2.1/*.dll
+          if-no-files-found: error
+          retention-days: 14
