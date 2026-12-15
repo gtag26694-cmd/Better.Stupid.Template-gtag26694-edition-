@@ -33,21 +33,15 @@ namespace StupidTemplate.Menu
     [HarmonyPatch(typeof(GTPlayer), "LateUpdate")]
     public class Main : MonoBehaviour
     {
-        // The left controller's secondary face button is Y on standard Quest Touch controllers.
-        // Use a rising-edge toggle so holding Y does not repeatedly open and close the menu.
-        private static bool wasLeftYPressed;
-
+        // Hold the left controller's Y button to show the menu; release to hide it.
         public static void Prefix()
         {
-            // Open/close the floating panel with a deliberate Y-button press.
             try
             {
-                bool leftYPressed = ControllerInputPoller.instance != null &&
-                                    ControllerInputPoller.instance.leftControllerSecondaryButton;
-                bool leftYDown = leftYPressed && !wasLeftYPressed;
-                wasLeftYPressed = leftYPressed;
+                bool leftYHeld = ControllerInputPoller.instance != null &&
+                                 ControllerInputPoller.instance.leftControllerSecondaryButton;
 
-                if (leftYDown)
+                if (leftYHeld)
                 {
                     if (menu == null)
                     {
@@ -55,26 +49,25 @@ namespace StupidTemplate.Menu
                         if (reference == null)
                             CreateReference(false);
                     }
-                    else
-                    {
-                        Destroy(menu);
-                        menu = null;
 
-                        if (reference != null)
-                            Destroy(reference);
-                        reference = null;
-                    }
+                    // Keep the menu attached to the left hand for as long as Y is held.
+                    if (menu != null)
+                        RecenterMenu(false, false);
                 }
+                else if (menu != null)
+                {
+                    Destroy(menu);
+                    menu = null;
 
-                // Keep the floating panel positioned in front of the player's view while open.
-                if (menu != null)
-                    RecenterMenu(false, false);
+                    if (reference != null)
+                        Destroy(reference);
+                    reference = null;
+                }
             }
             catch (Exception exc)
             {
                 Debug.LogError(string.Format("{0} // Error initializing at {1}: {2}", PluginInfo.Name, exc.StackTrace, exc.Message));
             }
-
             // Cleanup Gun
             try
             {
