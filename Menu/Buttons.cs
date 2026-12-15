@@ -37,6 +37,7 @@ namespace StupidTemplate.Menu
                 new ButtonInfo { buttonText = "Return to Home", method = () => currentCategory = 0, isTogglable = false, toolTip = "Return to the home page." },
                 new ButtonInfo { buttonText = "Color Theme: " + AppearanceSettings.ThemeName, method = AppearanceSettings.CycleTheme, isTogglable = false, toolTip = "Cycle through the available menu color themes." },
                 new ButtonInfo { buttonText = "Font: " + AppearanceSettings.FontName, method = AppearanceSettings.CycleFont, isTogglable = false, toolTip = "Choose an available font loaded by the game." },
+                new ButtonInfo { buttonText = "Animation: " + AppearanceSettings.AnimationName, method = AppearanceSettings.CycleAnimation, isTogglable = false, toolTip = "Choose the menu opening animation." },
                 new ButtonInfo { buttonText = "Language: " + AppearanceSettings.LanguageName, method = AppearanceSettings.CycleLanguage, isTogglable = false, toolTip = "Switch the menu between English and Spanish." }
             }
         };
