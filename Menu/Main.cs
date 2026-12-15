@@ -169,11 +169,11 @@ namespace StupidTemplate.Menu
                     }
             }.AddComponent<Text>();
             text.font = currentFont;
-            text.text = PluginInfo.Name + " <color=grey>[</color><color=white>" + (pageNumber + 1).ToString() + "</color><color=grey>]</color>";
+            text.text = "<b>ECLIPSE</b>  <color=#B56CFF>◉</color>  <b>HYPERION</b>  <color=#A78BFA>[" + (pageNumber + 1).ToString() + "]</color>";
             text.fontSize = 1;
             text.color = textColors[0];
             text.supportRichText = true;
-            text.fontStyle = FontStyle.Italic;
+            text.fontStyle = FontStyle.Bold;
             text.alignment = TextAnchor.MiddleCenter;
             text.resizeTextForBestFit = true;
             text.resizeTextMinSize = 0;
@@ -391,15 +391,37 @@ namespace StupidTemplate.Menu
             {
                 if (!isRightHanded)
                 {
-                    menu.transform.position = GorillaTagger.Instance.leftHandTransform.position;
-                    menu.transform.rotation = GorillaTagger.Instance.leftHandTransform.rotation;
+                    // Floating panel: keep the menu in front of the player's view instead of attaching it to a wrist.
+                    Camera headCamera = Camera.main;
+                    if (headCamera != null)
+                    {
+                        Transform view = headCamera.transform;
+                        menu.transform.position = view.position + (view.forward * 0.62f) - (view.up * 0.08f);
+                        menu.transform.rotation = view.rotation * Quaternion.Euler(-90f, 90f, 0f);
+                    }
+                    else
+                    {
+                        menu.transform.position = GorillaTagger.Instance.leftHandTransform.position;
+                        menu.transform.rotation = GorillaTagger.Instance.leftHandTransform.rotation;
+                    }
                 }
                 else
                 {
-                    menu.transform.position = GorillaTagger.Instance.rightHandTransform.position;
-                    Vector3 rotation = GorillaTagger.Instance.rightHandTransform.rotation.eulerAngles;
-                    rotation += new Vector3(0f, 0f, 180f);
-                    menu.transform.rotation = Quaternion.Euler(rotation);
+                    // Floating panel: use the same view-relative placement for either hand preference.
+                    Camera headCamera = Camera.main;
+                    if (headCamera != null)
+                    {
+                        Transform view = headCamera.transform;
+                        menu.transform.position = view.position + (view.forward * 0.62f) - (view.up * 0.08f);
+                        menu.transform.rotation = view.rotation * Quaternion.Euler(-90f, 90f, 0f);
+                    }
+                    else
+                    {
+                        menu.transform.position = GorillaTagger.Instance.rightHandTransform.position;
+                        Vector3 rotation = GorillaTagger.Instance.rightHandTransform.rotation.eulerAngles;
+                        rotation += new Vector3(0f, 0f, 180f);
+                        menu.transform.rotation = Quaternion.Euler(rotation);
+                    }
                 }
             }
             else
