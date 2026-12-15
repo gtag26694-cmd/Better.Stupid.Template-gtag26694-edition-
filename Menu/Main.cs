@@ -33,43 +33,42 @@ namespace StupidTemplate.Menu
     [HarmonyPatch(typeof(GTPlayer), "LateUpdate")]
     public class Main : MonoBehaviour
     {
-        // Constant
+        // The left controller's secondary face button is Y on standard Quest Touch controllers.
+        // Use a rising-edge toggle so holding Y does not repeatedly open and close the menu.
+        private static bool wasLeftYPressed;
+
         public static void Prefix()
         {
-            // Initialize Menu
+            // Open/close the floating panel with a deliberate Y-button press.
             try
             {
-                bool toOpen = (!rightHanded && ControllerInputPoller.instance.leftControllerSecondaryButton) || (rightHanded && ControllerInputPoller.instance.rightControllerSecondaryButton);
-                bool keyboardOpen = UnityInput.Current.GetKey(keyboardButton);
+                bool leftYPressed = ControllerInputPoller.instance != null &&
+                                    ControllerInputPoller.instance.leftControllerSecondaryButton;
+                bool leftYDown = leftYPressed && !wasLeftYPressed;
+                wasLeftYPressed = leftYPressed;
 
-                if (menu == null)
+                if (leftYDown)
                 {
-                    if (toOpen || keyboardOpen)
+                    if (menu == null)
                     {
                         CreateMenu();
-                        RecenterMenu(rightHanded, keyboardOpen);
                         if (reference == null)
-                            CreateReference(rightHanded);
+                            CreateReference(false);
                     }
-                }
-                else
-                {
-                    if (toOpen || keyboardOpen)
-                        RecenterMenu(rightHanded, keyboardOpen);
                     else
                     {
-                        GameObject.Find("Shoulder Camera").transform.Find("CM vcam1").gameObject.SetActive(true);
-
-                        Rigidbody comp = menu.AddComponent(typeof(Rigidbody)) as Rigidbody;
-                        comp.linearVelocity = (rightHanded ? GTPlayer.Instance.LeftHand.velocityTracker : GTPlayer.Instance.RightHand.velocityTracker).GetAverageVelocity(true, 0);
-
-                        Destroy(menu, 2f);
+                        Destroy(menu);
                         menu = null;
 
-                        Destroy(reference);
+                        if (reference != null)
+                            Destroy(reference);
                         reference = null;
                     }
                 }
+
+                // Keep the floating panel positioned in front of the player's view while open.
+                if (menu != null)
+                    RecenterMenu(false, false);
             }
             catch (Exception exc)
             {
@@ -381,7 +380,7 @@ namespace StupidTemplate.Menu
                 menu = null;
 
                 CreateMenu();
-                RecenterMenu(rightHanded, UnityInput.Current.GetKey(keyboardButton));
+                RecenterMenu(false, false);
             }
         }
 
