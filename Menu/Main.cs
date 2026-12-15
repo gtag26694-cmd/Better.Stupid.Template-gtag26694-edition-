@@ -33,15 +33,19 @@ namespace StupidTemplate.Menu
     [HarmonyPatch(typeof(GTPlayer), "LateUpdate")]
     public class Main : MonoBehaviour
     {
-        // Hold the left controller's Y button to show the menu; release to hide it.
+        // Hold Y on Quest or Q on PC to show the menu; release to hide it.
         public static void Prefix()
         {
             try
             {
                 bool leftYHeld = ControllerInputPoller.instance != null &&
                                  ControllerInputPoller.instance.leftControllerSecondaryButton;
+                bool qHeld = UnityInput.Current != null && UnityInput.Current.GetKey(keyboardButton);
+                bool menuHeld = leftYHeld || qHeld;
 
-                if (leftYHeld)
+                keyboardMenuActive = qHeld && !leftYHeld;
+
+                if (menuHeld)
                 {
                     if (menu == null)
                     {
@@ -50,9 +54,9 @@ namespace StupidTemplate.Menu
                             CreateReference(false);
                     }
 
-                    // Keep the menu attached to the left hand for as long as Y is held.
+                    // Q uses the desktop camera; Y keeps the menu attached to the left hand.
                     if (menu != null)
-                        RecenterMenu(false, false);
+                        RecenterMenu(false, keyboardMenuActive);
                 }
                 else if (menu != null)
                 {
@@ -62,6 +66,8 @@ namespace StupidTemplate.Menu
                     if (reference != null)
                         Destroy(reference);
                     reference = null;
+
+                    keyboardMenuActive = false;
                 }
             }
             catch (Exception exc)
@@ -373,7 +379,7 @@ namespace StupidTemplate.Menu
                 menu = null;
 
                 CreateMenu();
-                RecenterMenu(false, false);
+                RecenterMenu(false, keyboardMenuActive);
             }
         }
 
@@ -394,42 +400,36 @@ namespace StupidTemplate.Menu
             }
             else
             {
-                try
+                // Use the normal desktop camera. Do not move or disable the game's camera rig.
+                if (TPC == null)
                 {
-                    TPC = GameObject.Find("Player Objects/Third Person Camera/Shoulder Camera").GetComponent<Camera>();
-                }
-                catch { }
+                    GameObject cameraObject = GameObject.Find("Player Objects/Third Person Camera/Shoulder Camera");
+                    if (cameraObject != null)
+                        TPC = cameraObject.GetComponent<Camera>();
 
-                GameObject.Find("Shoulder Camera").transform.Find("CM vcam1").gameObject.SetActive(false);
+                    if (TPC == null)
+                        TPC = Camera.main;
+                }
 
                 if (TPC != null)
                 {
-                    TPC.transform.position = new Vector3(-999f, -999f, -999f);
-                    TPC.transform.rotation = Quaternion.identity;
-                    GameObject bg = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                    bg.transform.localScale = new Vector3(10f, 10f, 0.01f);
-                    bg.transform.transform.position = TPC.transform.position + TPC.transform.forward;
-                    Color realcolor = backgroundColor.GetCurrentColor();
-                    bg.GetComponent<Renderer>().material.color = new Color32((byte)(realcolor.r * 50), (byte)(realcolor.g * 50), (byte)(realcolor.b * 50), 255);
-                    Destroy(bg, 0.05f);
-                    menu.transform.parent = TPC.transform;
-                    menu.transform.position = TPC.transform.position + (TPC.transform.forward * 0.5f) + (TPC.transform.up * -0.02f);
-                    menu.transform.rotation = TPC.transform.rotation * Quaternion.Euler(-90f, 90f, 0f);
+                    menu.transform.SetParent(TPC.transform, false);
+                    menu.transform.localPosition = new Vector3(0f, -0.02f, 0.55f);
+                    menu.transform.localRotation = Quaternion.Euler(-90f, 90f, 0f);
 
                     if (reference != null)
                     {
-                        if (Mouse.current.leftButton.isPressed)
+                        reference.transform.position = new Vector3(999f, -999f, -999f);
+
+                        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
                         {
                             Ray ray = TPC.ScreenPointToRay(Mouse.current.position.ReadValue());
-                            bool hitButton = Physics.Raycast(ray, out RaycastHit hit, 100);
-                            if (hitButton)
+                            if (Physics.Raycast(ray, out RaycastHit hit, 100f))
                             {
-                                Classes.Button collide = hit.transform.gameObject.GetComponent<Classes.Button>();
-                                collide?.OnTriggerEnter(buttonCollider);
+                                Classes.Button clickedButton = hit.transform.GetComponent<Classes.Button>();
+                                clickedButton?.OnTriggerEnter(buttonCollider);
                             }
                         }
-                        else
-                            reference.transform.position = new Vector3(999f, -999f, -999f);
                     }
                 }
             }
@@ -699,6 +699,7 @@ namespace StupidTemplate.Menu
         public static SphereCollider buttonCollider;
         public static Camera TPC;
         public static Text fpsObject;
+        public static bool keyboardMenuActive;
 
         private static GameObject GunPointer;
         private static LineRenderer GunLine;
