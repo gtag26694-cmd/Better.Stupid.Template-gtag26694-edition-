@@ -1,4 +1,6 @@
-﻿using BepInEx;
+using BepInEx;
+using HarmonyLib;
+using StupidTemplate.Menu;
 using UnityEngine;
 
 namespace StupidTemplate
@@ -7,15 +9,35 @@ namespace StupidTemplate
     [BepInPlugin(PluginInfo.GUID, PluginInfo.Name, PluginInfo.Version)]
     public class HarmonyPatches : BaseUnityPlugin
     {
-        private void Awake() =>
-            GorillaTagger.OnPlayerSpawned(OnPlayerSpawned);
+        private Harmony menuHarmony;
 
-        public void OnPlayerSpawned() =>
-            Patches.PatchHandler.PatchAll();
-
-        void Start()
+        private void Awake()
         {
-            Debug.Log("Loaded:" +PluginInfo.Name + "Version" + PluginInfo.Version);
+            GorillaTagger.OnPlayerSpawned(OnPlayerSpawned);
+        }
+
+        public void OnPlayerSpawned()
+        {
+            // Patch only the menu update class. Do not activate unrelated template patches.
+            if (menuHarmony == null)
+            {
+                menuHarmony = new Harmony(PluginInfo.GUID);
+                menuHarmony.CreateClassProcessor(typeof(Main)).Patch();
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (menuHarmony != null)
+            {
+                menuHarmony.UnpatchSelf();
+                menuHarmony = null;
+            }
+        }
+
+        private void Start()
+        {
+            Debug.Log("Loaded: " + PluginInfo.Name + " v" + PluginInfo.Version);
         }
     }
 }
