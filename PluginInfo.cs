@@ -1,10 +1,10 @@
-﻿namespace StupidTemplate
+namespace StupidTemplate
 {
     public class PluginInfo
     {
-        public const string GUID = "org.iidk.gorillatag.menutemplate";
-        public const string Name = "ii's Stupid Template"; //this changes the title of your menu
-        public const string Description = "Created by @goldentrophy with love <3";
-        public const string Version = "1.9.5";
+        public const string GUID = "com.eclipsehyperion.gorillatag";
+        public const string Name = "Eclipse Hyperion";
+        public const string Description = "Eclipse Hyperion - purple and black Gorilla Tag menu.";
+        public const string Version = "1.0.0";
     }
 }
