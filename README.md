@@ -6,6 +6,7 @@
 
 - Eclipse Hyperion plugin name, identifier, description, and version.
 - Deep black/purple menu background with violet button accents.
+- Floating view-relative panel with an Eclipse-ring title treatment.
 - Home and About pages.
 - Local settings for menu hand, notifications, FPS display, and the standard disconnect button.
 - Q keyboard shortcut and the template's controller menu input.
