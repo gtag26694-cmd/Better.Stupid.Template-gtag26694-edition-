@@ -388,40 +388,16 @@ namespace StupidTemplate.Menu
         {
             if (!isKeyboardCondition)
             {
-                if (!isRightHanded)
-                {
-                    // Floating panel: keep the menu in front of the player's view instead of attaching it to a wrist.
-                    Camera headCamera = Camera.main;
-                    if (headCamera != null)
-                    {
-                        Transform view = headCamera.transform;
-                        menu.transform.position = view.position + (view.forward * 0.62f) - (view.up * 0.08f);
-                        menu.transform.rotation = view.rotation * Quaternion.Euler(-90f, 90f, 0f);
-                    }
-                    else
-                    {
-                        menu.transform.position = GorillaTagger.Instance.leftHandTransform.position;
-                        menu.transform.rotation = GorillaTagger.Instance.leftHandTransform.rotation;
-                    }
-                }
-                else
-                {
-                    // Floating panel: use the same view-relative placement for either hand preference.
-                    Camera headCamera = Camera.main;
-                    if (headCamera != null)
-                    {
-                        Transform view = headCamera.transform;
-                        menu.transform.position = view.position + (view.forward * 0.62f) - (view.up * 0.08f);
-                        menu.transform.rotation = view.rotation * Quaternion.Euler(-90f, 90f, 0f);
-                    }
-                    else
-                    {
-                        menu.transform.position = GorillaTagger.Instance.rightHandTransform.position;
-                        Vector3 rotation = GorillaTagger.Instance.rightHandTransform.rotation.eulerAngles;
-                        rotation += new Vector3(0f, 0f, 180f);
-                        menu.transform.rotation = Quaternion.Euler(rotation);
-                    }
-                }
+                // Hand menu: attach the panel to the left hand by default.
+                Transform hand = isRightHanded
+                    ? GorillaTagger.Instance.rightHandTransform
+                    : GorillaTagger.Instance.leftHandTransform;
+
+                menu.transform.position = hand.position;
+                menu.transform.rotation = hand.rotation;
+
+                // Keep the panel a little away from the palm so it is readable.
+                menu.transform.position += hand.forward * 0.08f;
             }
             else
             {
