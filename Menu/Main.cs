@@ -51,12 +51,12 @@ namespace StupidTemplate.Menu
                     {
                         CreateMenu();
                         if (reference == null)
-                            CreateReference(false);
+                            CreateReference(rightHanded);
                     }
 
                     // Q uses the desktop camera; Y keeps the menu attached to the left hand.
                     if (menu != null)
-                        RecenterMenu(false, keyboardMenuActive);
+                        RecenterMenu(rightHanded, keyboardMenuActive);
                 }
                 else if (menu != null)
                 {
@@ -387,7 +387,7 @@ namespace StupidTemplate.Menu
         {
             if (!isKeyboardCondition)
             {
-                // Hand menu: attach the panel to the left hand by default.
+                // Hand menu: use the hand selected in Settings.
                 Transform hand = isRightHanded
                     ? GorillaTagger.Instance.rightHandTransform
                     : GorillaTagger.Instance.leftHandTransform;
