@@ -13,12 +13,13 @@ namespace StupidTemplate
 
         private void Awake()
         {
-            AppearanceSettings.Load();
             GorillaTagger.OnPlayerSpawned(OnPlayerSpawned);
         }
 
         public void OnPlayerSpawned()
         {
+            AppearanceSettings.Load();
+
             // Patch only the menu and its appearance animation. Do not activate unrelated template patches.
             if (menuHarmony == null)
             {
