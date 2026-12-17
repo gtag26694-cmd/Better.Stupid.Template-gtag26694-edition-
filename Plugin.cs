@@ -13,6 +13,7 @@ namespace StupidTemplate
 
         private void Awake()
         {
+            AppearanceSettings.Load();
             GorillaTagger.OnPlayerSpawned(OnPlayerSpawned);
         }
 
