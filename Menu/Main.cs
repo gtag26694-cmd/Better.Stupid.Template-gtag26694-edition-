@@ -379,7 +379,7 @@ namespace StupidTemplate.Menu
                 menu = null;
 
                 CreateMenu();
-                RecenterMenu(false, keyboardMenuActive);
+                RecenterMenu(rightHanded, keyboardMenuActive);
             }
         }
 
