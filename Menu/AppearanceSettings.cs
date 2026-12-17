@@ -16,6 +16,41 @@ namespace StupidTemplate.Menu
         private static int animationIndex;
         private static int fontIndex;
         private static Font[] availableFonts;
+        private static bool loaded;
+
+        private const string ThemeKey = "EclipseHyperion.Theme";
+        private const string LanguageKey = "EclipseHyperion.Language";
+        private const string AnimationKey = "EclipseHyperion.Animation";
+        private const string FontKey = "EclipseHyperion.Font";
+
+        public static void Load()
+        {
+            if (loaded)
+                return;
+
+            // Cache the game's available fonts before restoring the saved font index.
+            Font[] fonts = GetFonts();
+            themeIndex = Mathf.Clamp(PlayerPrefs.GetInt(ThemeKey, 0), 0, 2);
+            languageIndex = Mathf.Clamp(PlayerPrefs.GetInt(LanguageKey, 0), 0, 1);
+            animationIndex = Mathf.Clamp(PlayerPrefs.GetInt(AnimationKey, 0), 0, 2);
+            fontIndex = fonts.Length == 0 ? 0 : Mathf.Clamp(PlayerPrefs.GetInt(FontKey, 0), 0, fonts.Length - 1);
+
+            if (fonts.Length > 0)
+                Settings.currentFont = fonts[fontIndex];
+
+            ApplyTheme();
+            loaded = true;
+            RefreshAppearanceButtons();
+        }
+
+        private static void Save()
+        {
+            PlayerPrefs.SetInt(ThemeKey, themeIndex);
+            PlayerPrefs.SetInt(LanguageKey, languageIndex);
+            PlayerPrefs.SetInt(AnimationKey, animationIndex);
+            PlayerPrefs.SetInt(FontKey, fontIndex);
+            PlayerPrefs.Save();
+        }
 
         public static string ThemeName => new[] { "Eclipse Purple", "Midnight Blue", "Crimson Night" }[themeIndex];
         public static string LanguageName => languageIndex == 0 ? "English" : "Español";
@@ -27,6 +62,7 @@ namespace StupidTemplate.Menu
         {
             themeIndex = (themeIndex + 1) % 3;
             ApplyTheme();
+            Save();
             RefreshAppearanceButtons();
             Main.RecreateMenu();
         }
@@ -71,6 +107,7 @@ namespace StupidTemplate.Menu
         public static void CycleLanguage()
         {
             languageIndex = (languageIndex + 1) % 2;
+            Save();
             RefreshAppearanceButtons();
             Main.RecreateMenu();
         }
@@ -78,6 +115,7 @@ namespace StupidTemplate.Menu
         public static void CycleAnimation()
         {
             animationIndex = (animationIndex + 1) % 3;
+            Save();
             RefreshAppearanceButtons();
             Main.RecreateMenu();
         }
@@ -90,6 +128,7 @@ namespace StupidTemplate.Menu
 
             fontIndex = (fontIndex + 1) % fonts.Length;
             Settings.currentFont = fonts[fontIndex];
+            Save();
             RefreshAppearanceButtons();
             Main.RecreateMenu();
         }
