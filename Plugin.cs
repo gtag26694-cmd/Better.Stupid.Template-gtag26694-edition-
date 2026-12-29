@@ -18,6 +18,7 @@ namespace StupidTemplate
 
         public void OnPlayerSpawned()
         {
+            Settings.LoadPreferences();
             AppearanceSettings.Load();
 
             // Patch only the menu and its appearance animation. Do not activate unrelated template patches.
