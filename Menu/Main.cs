@@ -134,7 +134,7 @@ namespace StupidTemplate.Menu
             Destroy(menu.GetComponent<Rigidbody>());
             Destroy(menu.GetComponent<BoxCollider>());
             Destroy(menu.GetComponent<Renderer>());
-            menu.transform.localScale = new Vector3(0.1f, 0.3f, 0.3825f);
+            menu.transform.localScale = new Vector3(0.1f, 0.34f, 0.46f);
 
             // Menu Background
             menuBackground = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -144,7 +144,7 @@ namespace StupidTemplate.Menu
             menuBackground.transform.rotation = Quaternion.identity;
             menuBackground.transform.localScale = menuSize;
             menuBackground.GetComponent<Renderer>().material.color = backgroundColor.colors[0].color;
-            menuBackground.transform.position = new Vector3(0.05f, 0f, 0f);
+            menuBackground.transform.localPosition = new Vector3(0.05f, 0f, 0f);
 
             ColorChanger colorChanger = menuBackground.AddComponent<ColorChanger>();
             colorChanger.colors = backgroundColor;
@@ -167,7 +167,7 @@ namespace StupidTemplate.Menu
                     }
             }.AddComponent<Text>();
             text.font = currentFont;
-            text.text = "<b>ECLIPSE</b>  <color=#B56CFF>◉</color>  <b>HYPERION</b>  <color=#A78BFA>[" + (pageNumber + 1).ToString() + "]</color>";
+            text.text = "<b><color=#E9D5FF>ECLIPSE</color> <color=#A78BFA>HYPERION</color></b>  <color=#C4B5FD>[" + (pageNumber + 1).ToString() + "/" + Mathf.Max(1, (buttons[currentCategory].Length + buttonsPerPage - 1) / buttonsPerPage).ToString() + "]</color>";
             text.fontSize = 1;
             text.color = textColors[0];
             text.supportRichText = true;
@@ -177,8 +177,8 @@ namespace StupidTemplate.Menu
             text.resizeTextMinSize = 0;
             RectTransform component = text.GetComponent<RectTransform>();
             component.localPosition = Vector3.zero;
-            component.sizeDelta = new Vector2(0.28f, 0.05f);
-            component.position = new Vector3(0.06f, 0f, 0.165f);
+            component.sizeDelta = new Vector2(0.36f, 0.05f);
+            component.localPosition = new Vector3(0.06f, 0f, 0.165f);
             component.rotation = Quaternion.Euler(new Vector3(180f, 90f, 90f));
 
             if (fpsCounter)
@@ -203,7 +203,7 @@ namespace StupidTemplate.Menu
                 RectTransform component2 = fpsObject.GetComponent<RectTransform>();
                 component2.localPosition = Vector3.zero;
                 component2.sizeDelta = new Vector2(0.28f, 0.02f);
-                component2.position = new Vector3(0.06f, 0f, 0.135f);
+                component2.localPosition = new Vector3(0.06f, 0f, 0.135f);
                 component2.rotation = Quaternion.Euler(new Vector3(180f, 90f, 90f));
             }
 
@@ -212,7 +212,7 @@ namespace StupidTemplate.Menu
             if (disconnectButton)
             {
                 GameObject disconnectbutton = GameObject.CreatePrimitive(PrimitiveType.Cube);
-                if (!UnityInput.Current.GetKey(keyboardButton))
+                if (UnityInput.Current == null || !UnityInput.Current.GetKey(keyboardButton))
                     disconnectbutton.layer = 2;
                 Destroy(disconnectbutton.GetComponent<Rigidbody>());
                 disconnectbutton.GetComponent<BoxCollider>().isTrigger = true;
@@ -450,6 +450,19 @@ namespace StupidTemplate.Menu
 
         public static void Toggle(string buttonText)
         {
+            if (buttonText == "Disconnect")
+            {
+                try
+                {
+                    Photon.Pun.PhotonNetwork.Disconnect();
+                }
+                catch (Exception exc)
+                {
+                    Debug.LogError(PluginInfo.Name + " // Could not disconnect: " + exc.Message);
+                }
+                return;
+            }
+
             int lastPage = ((buttons[currentCategory].Length + buttonsPerPage - 1) / buttonsPerPage) - 1;
             if (buttonText == "PreviousPage")
             {
