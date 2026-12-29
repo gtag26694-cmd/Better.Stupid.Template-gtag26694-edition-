@@ -167,7 +167,9 @@ namespace StupidTemplate.Menu
                     }
             }.AddComponent<Text>();
             text.font = currentFont;
-            text.text = "<b><color=#E9D5FF>ECLIPSE</color> <color=#A78BFA>HYPERION</color></b>  <color=#C4B5FD>[" + (pageNumber + 1).ToString() + "/" + Mathf.Max(1, (buttons[currentCategory].Length + buttonsPerPage - 1) / buttonsPerPage).ToString() + "]</color>";
+            string categoryTitle = currentCategory == 0 ? "HOME" : currentCategory == 1 ? "SETTINGS" : currentCategory == 2 ? "ABOUT" : "APPEARANCE";
+            int totalPages = Mathf.Max(1, (buttons[currentCategory].Length + buttonsPerPage - 1) / buttonsPerPage);
+            text.text = "<b><color=#E9D5FF>ECLIPSE</color> <color=#A78BFA>HYPERION</color></b>  <color=#C4B5FD>" + categoryTitle + " " + (pageNumber + 1).ToString() + "/" + totalPages.ToString() + "</color>";
             text.fontSize = 1;
             text.color = textColors[0];
             text.supportRichText = true;
