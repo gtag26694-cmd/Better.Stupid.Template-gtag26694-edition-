@@ -53,13 +53,17 @@ namespace StupidTemplate
         private const string NotificationsKey = "EclipseHyperion.DisableNotifications";
         private const string FpsCounterKey = "EclipseHyperion.FpsCounter";
         private const string DisconnectButtonKey = "EclipseHyperion.DisconnectButton";
+        private static bool preferencesLoaded;
 
         public static void LoadPreferences()
         {
+            if (preferencesLoaded)
+                return;
             rightHanded = PlayerPrefs.GetInt(RightHandKey, 0) == 1;
             disableNotifications = PlayerPrefs.GetInt(NotificationsKey, 0) == 1;
             fpsCounter = PlayerPrefs.GetInt(FpsCounterKey, 1) == 1;
             disconnectButton = PlayerPrefs.GetInt(DisconnectButtonKey, 1) == 1;
+            preferencesLoaded = true;
         }
 
         public static void SavePreferences()
