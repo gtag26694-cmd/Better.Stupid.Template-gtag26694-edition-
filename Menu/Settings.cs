@@ -48,5 +48,27 @@ namespace StupidTemplate
         public static int buttonsPerPage = 8;
 
         public static float gradientSpeed = 0.35f;
+
+        private const string RightHandKey = "EclipseHyperion.RightHanded";
+        private const string NotificationsKey = "EclipseHyperion.DisableNotifications";
+        private const string FpsCounterKey = "EclipseHyperion.FpsCounter";
+        private const string DisconnectButtonKey = "EclipseHyperion.DisconnectButton";
+
+        public static void LoadPreferences()
+        {
+            rightHanded = PlayerPrefs.GetInt(RightHandKey, 0) == 1;
+            disableNotifications = PlayerPrefs.GetInt(NotificationsKey, 0) == 1;
+            fpsCounter = PlayerPrefs.GetInt(FpsCounterKey, 1) == 1;
+            disconnectButton = PlayerPrefs.GetInt(DisconnectButtonKey, 1) == 1;
+        }
+
+        public static void SavePreferences()
+        {
+            PlayerPrefs.SetInt(RightHandKey, rightHanded ? 1 : 0);
+            PlayerPrefs.SetInt(NotificationsKey, disableNotifications ? 1 : 0);
+            PlayerPrefs.SetInt(FpsCounterKey, fpsCounter ? 1 : 0);
+            PlayerPrefs.SetInt(DisconnectButtonKey, disconnectButton ? 1 : 0);
+            PlayerPrefs.Save();
+        }
     }
 }
