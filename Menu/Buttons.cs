@@ -29,7 +29,7 @@ namespace StupidTemplate.Menu
             {
                 new ButtonInfo { buttonText = "Return to Home", method = () => currentCategory = 0, isTogglable = false, toolTip = "Return to the home page." },
                 new ButtonInfo { buttonText = "Eclipse Hyperion", isTogglable = false, toolTip = "Purple and black Gorilla Tag menu project." },
-                new ButtonInfo { buttonText = "Version 1.0.0", isTogglable = false, toolTip = "Current project version." }
+                new ButtonInfo { buttonText = "Version 1.1.0", isTogglable = false, toolTip = "Current project version." }
             },
 
             new ButtonInfo[] // Appearance
